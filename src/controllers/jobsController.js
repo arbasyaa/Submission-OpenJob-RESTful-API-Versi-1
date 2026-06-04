@@ -18,7 +18,7 @@ const create = async (req, res, next) => {
       is_salary_visible,
       status,
     } = req.body;
-    const id = generateId('job');
+    const id = generateId();
 
     const isSalaryVisible =
       is_salary_visible !== undefined ? is_salary_visible : true;

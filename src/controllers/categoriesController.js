@@ -6,7 +6,7 @@ const { generateId, isUuid } = require('../utils/uuid');
 const create = async (req, res, next) => {
   try {
     const { name } = req.body;
-    const id = generateId('category');
+    const id = generateId();
     const result = await pool.query(
       'INSERT INTO categories (id, name) VALUES ($1, $2) RETURNING *',
       [id, name]

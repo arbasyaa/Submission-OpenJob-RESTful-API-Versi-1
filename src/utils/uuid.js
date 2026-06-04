@@ -1,7 +1,9 @@
-const { randomBytes } = require('crypto');
+const { randomUUID } = require('crypto');
 
-const isUuid = (value) => typeof value === 'string' && value.trim().length > 0;
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const generateId = (prefix) => `${prefix}-${randomBytes(12).toString('base64url')}`;
+const isUuid = (value) => typeof value === 'string' && UUID_REGEX.test(value);
+
+const generateId = () => randomUUID();
 
 module.exports = { isUuid, generateId };

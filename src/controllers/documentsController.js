@@ -13,7 +13,7 @@ const create = async (req, res, next) => {
       throw new InvariantError('Document file is required');
     }
 
-    const id = generateId('document');
+    const id = generateId();
 
     const result = await pool.query(
       'INSERT INTO documents (id, filename, original_name, mime_type, size) VALUES ($1, $2, $3, $4, $5) RETURNING *',

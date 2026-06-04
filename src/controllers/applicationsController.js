@@ -6,7 +6,7 @@ const create = async (req, res, next) => {
   try {
     const { job_id } = req.body;
     const userId = req.user.id;
-    const id = generateId('application');
+    const id = generateId();
 
     const result = await pool.query(
       'INSERT INTO applications (id, user_id, job_id) VALUES ($1, $2, $3) RETURNING *',

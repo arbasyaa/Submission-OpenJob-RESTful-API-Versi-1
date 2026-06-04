@@ -9,14 +9,17 @@ exports.up = (pgm) => {
       type: 'varchar(255)',
       notNull: true,
     },
-    path: {
+    original_name: {
       type: 'varchar(255)',
       notNull: true,
     },
-    uploaded_at: {
-      type: 'timestamp',
+    mime_type: {
+      type: 'varchar(100)',
       notNull: true,
-      default: pgm.func('now()'),
+    },
+    size: {
+      type: 'integer',
+      notNull: true,
     },
   });
 };

@@ -7,7 +7,7 @@ const create = async (req, res, next) => {
   try {
     const { jobId } = req.params;
     const userId = req.user.id;
-    const id = generateId('bookmark');
+    const id = generateId();
     if (!isUuid(jobId)) {
       throw new NotFoundError('Bookmark not found');
     }

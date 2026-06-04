@@ -7,7 +7,7 @@ const InvariantError = require('../errors/InvariantError');
 const register = async (req, res, next) => {
   try {
     const { name, email, password, role } = req.body;
-    const id = generateId('user');
+    const id = generateId();
     const checkEmail = await pool.query('SELECT email FROM users WHERE email = $1', [email]);
     if (checkEmail.rowCount > 0) {
       const existingUser = await pool.query(
